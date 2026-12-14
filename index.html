@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Keuangan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HALAMAN LOGIN -->
+  <div id="loginPage" class="login-wrap">
+    <div class="login-box">
+      <h2>💰 Aplikasi Keuangan</h2>
+      <p class="sub">Silakan login untuk melanjutkan</p>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button id="btnLogin">Login</button>
+      <p id="loginError" class="error"></p>
+    </div>
+  </div>
+
+  <!-- HALAMAN APLIKASI -->
+  <div id="appPage" class="app hidden">
+    <aside class="sidebar">
+      <h3>💰 Keuangan</h3>
+      <button class="menu active" data-page="dashboard">📊 Dashboard</button>
+      <button class="menu" data-page="transaksi">🧾 Transaksi</button>
+      <button id="btnLogout" class="logout">🚪 Logout</button>
+    </aside>
+
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page">
+        <h2>Dashboard</h2>
+        <div class="cards">
+          <div class="card green">
+            <span>Total Pemasukan</span>
+            <h3 id="totalMasuk">Rp 0</h3>
+          </div>
+          <div class="card red">
+            <span>Total Pengeluaran</span>
+            <h3 id="totalKeluar">Rp 0</h3>
+          </div>
+          <div class="card blue">
+            <span>Saldo</span>
+            <h3 id="saldo">Rp 0</h3>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Grafik 6 Bulan Terakhir</h3>
+          <canvas id="chart" width="700" height="300"></canvas>
+        </div>
+
+        <div class="box">
+          <h3>5 Transaksi Terakhir</h3>
+          <table>
+            <thead>
+              <tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th></tr>
+            </thead>
+            <tbody id="tabelTerakhir"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TRANSAKSI -->
+      <section id="transaksi" class="page hidden">
+        <h2>Data Transaksi</h2>
+
+        <div class="box">
+          <h3>Tambah Transaksi</h3>
+          <div class="form-grid">
+            <input type="date" id="tanggal">
+            <input type="text" id="keterangan" placeholder="Keterangan">
+            <select id="jenis">
+              <option value="masuk">Pemasukan</option>
+              <option value="keluar">Pengeluaran</option>
+            </select>
+            <input type="number" id="jumlah" placeholder="Jumlah (Rp)" min="0">
+            <button id="btnTambah">Tambah</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="filter">
+            <input type="text" id="cari" placeholder="🔍 Cari keterangan...">
+            <select id="filterJenis">
+              <option value="semua">Semua</option>
+              <option value="masuk">Pemasukan</option>
+              <option value="keluar">Pengeluaran</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="tabelTransaksi"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
